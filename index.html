@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducción a Python para Ciencia de Datos</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for a better dark mode experience */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827; /* bg-gray-900 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4f46e5; /* A violet accent */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 antialiased">
+
+    <!-- Main Container -->
+    <div class="container mx-auto px-4 py-12">
+
+        <!-- Header Section -->
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Fundamentos de Python para Ciencia de Datos</h1>
+            <p class="text-lg md:text-xl text-violet-400">Una introducción al lenguaje que impulsa el análisis de datos y la inteligencia artificial.</p>
+        </header>
+
+        <!-- Section 1: About Python -->
+        <section id="about" class="mb-20">
+            <div class="bg-gray-800 rounded-xl p-8 md:p-12 border border-gray-700 shadow-2xl">
+                <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                    <!-- Python Logo -->
+                    <div class="flex-shrink-0">
+                        <img src="https://s3.dualstack.us-east-2.amazonaws.com/pythondotorg-assets/media/community/logos/python-logo-only.png" alt="Python Logo" class="h-32 w-32 object-contain hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <!-- Python Description -->
+                    <div>
+                        <h2 class="text-3xl font-semibold text-white mb-4">¿Qué es Python?</h2>
+                        <ul class="space-y-3 list-inside">
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-violet-400 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span>Un lenguaje de programación de propósito general, <span class="font-semibold text-violet-300">poderoso y flexible</span>.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-violet-400 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span>Sencillo y <span class="font-semibold text-violet-300">fácil de aprender</span>, con una sintaxis muy limpia.</span>
+                            </li>
+                             <li class="flex items-start">
+                                <svg class="w-5 h-5 text-violet-400 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span>Es <span class="font-semibold text-violet-300">Software Libre</span> y está disponible en todas las plataformas (Windows, macOS, Linux).</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-violet-400 mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span>Creado a principios de los noventa por <span class="font-semibold text-violet-300">Guido Van Rossum</span>.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 2: Interactive Code Block -->
+        <section id="interactive-code" class="mb-20">
+             <h2 class="text-3xl font-semibold text-white mb-6 text-center">Tu Primer Programa en Python</h2>
+             <div class="bg-gray-800 rounded-xl border border-gray-700">
+                <div class="bg-gray-700/50 px-4 py-2 flex items-center justify-between rounded-t-xl">
+                    <span class="text-sm font-medium text-gray-400">hola_mundo.py</span>
+                    <button id="copy-btn" class="flex items-center gap-2 bg-violet-600 text-white px-3 py-1 rounded-md text-sm hover:bg-violet-700 transition-colors duration-300">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        <span id="copy-text">Copiar</span>
+                    </button>
+                </div>
+                <div class="p-4">
+                    <pre><code id="code-block" class="language-python text-lg"><span class="text-violet-400">print</span>(<span class="text-emerald-300">"¡Hola, Mundo desde el curso de Ciencia de Datos!"</span>)</code></pre>
+                </div>
+             </div>
+        </section>
+
+        <!-- Section 3: Development Environments -->
+        <section id="ides">
+            <h2 class="text-3xl font-semibold text-white mb-8 text-center">Entornos y Herramientas Populares</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Card Template -->
+                <div class="bg-gray-800 rounded-xl p-6 border border-transparent hover:border-violet-500 transition-all duration-300 transform hover:-translate-y-1 shadow-lg">
+                    <img src="anaconda.png" alt="Anaconda Logo" class="h-16 mb-4 mx-auto" onerror="this.src='https://placehold.co/100x64/1f2937/ffffff?text=Anaconda'">
+                    <h3 class="text-xl font-bold text-center text-white">Anaconda</h3>
+                    <p class="text-gray-400 text-center mt-2">La distribución líder para Python y R en ciencia de datos. Incluye conda y cientos de paquetes.</p>
+                </div>
+
+                <div class="bg-gray-800 rounded-xl p-6 border border-transparent hover:border-violet-500 transition-all duration-300 transform hover:-translate-y-1 shadow-lg">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Jupyter_logo.svg/1200px-Jupyter_logo.svg.png" alt="Jupyter Notebook Logo" class="h-16 mb-4 mx-auto" onerror="this.src='https://placehold.co/100x64/1f2937/ffffff?text=Jupyter'">
+                    <h3 class="text-xl font-bold text-center text-white">Jupyter Notebook</h3>
+                    <p class="text-gray-400 text-center mt-2">Una aplicación web para crear y compartir documentos con código en vivo, ecuaciones y texto.</p>
+                </div>
+
+                <div class="bg-gray-800 rounded-xl p-6 border border-transparent hover:border-violet-500 transition-all duration-300 transform hover:-translate-y-1 shadow-lg">
+                    <img src="spyder.png" alt="Spyder IDE Logo" class="h-16 mb-4 mx-auto" onerror="this.src='https://placehold.co/100x64/1f2937/ffffff?text=Spyder'">
+                    <h3 class="text-xl font-bold text-center text-white">Spyder</h3>
+                    <p class="text-gray-400 text-center mt-2">Un IDE científico potente escrito en Python, para Python. Diseñado por y para científicos e ingenieros.</p>
+                </div>
+                
+                <div class="bg-gray-800 rounded-xl p-6 border border-transparent hover:border-violet-500 transition-all duration-300 transform hover:-translate-y-1 shadow-lg">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Visual_Studio_Code_1.35_icon.svg/2048px-Visual_Studio_Code_1.35_icon.svg.png" alt="Visual Studio Code Logo" class="h-16 mb-4 mx-auto" onerror="this.src='https://placehold.co/100x64/1f2937/ffffff?text=VS+Code'">
+                    <h3 class="text-xl font-bold text-center text-white">Visual Studio Code</h3>
+                    <p class="text-gray-400 text-center mt-2">Un editor de código ligero pero potente con un ecosistema de extensiones increíble para Python.</p>
+                </div>
+
+                <div class="bg-gray-800 rounded-xl p-6 border border-transparent hover:border-violet-500 transition-all duration-300 transform hover:-translate-y-1 shadow-lg">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/PyCharm_Icon.svg/1200px-PyCharm_Icon.svg.png" alt="PyCharm Logo" class="h-16 mb-4 mx-auto" onerror="this.src='https://placehold.co/100x64/1f2937/ffffff?text=PyCharm'">
+                    <h3 class="text-xl font-bold text-center text-white">PyCharm</h3>
+                    <p class="text-gray-400 text-center mt-2">Un IDE inteligente de JetBrains que ofrece una experiencia de desarrollo completa y productiva.</p>
+                </div>
+
+                <div class="bg-gray-800 rounded-xl p-6 border border-transparent hover:border-violet-500 transition-all duration-300 transform hover:-translate-y-1 shadow-lg">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Google_Colaboratory_SVG_Logo.svg/1200px-Google_Colaboratory_SVG_Logo.svg.png" alt="Google Colab Logo" class="h-16 mb-4 mx-auto" onerror="this.src='https://placehold.co/100x64/1f2937/ffffff?text=Colab'">
+                    <h3 class="text-xl font-bold text-center text-white">Google Colab</h3>
+                    <p class="text-gray-400 text-center mt-2">Jupyter Notebooks en la nube, sin configuración requerida y con acceso gratuito a GPUs.</p>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center py-8 mt-12 border-t border-gray-800">
+        <p class="text-gray-500">&copy; 2025 Curso de Programación para Ciencia de Datos. ¡Feliz codificación!</p>
+    </footer>
+
+    <!-- JavaScript for interactivity -->
+    <script>
+        const copyBtn = document.getElementById('copy-btn');
+        const copyText = document.getElementById('copy-text');
+        const codeBlock = document.getElementById('code-block');
+
+        copyBtn.addEventListener('click', () => {
+            // Create a textarea to hold the text, select it, and copy it
+            const textArea = document.createElement('textarea');
+            textArea.value = codeBlock.textContent;
+            document.body.appendChild(textArea);
+            textArea.select();
+            // Use execCommand for broader compatibility, especially in iFrames
+            try {
+                document.execCommand('copy');
+                copyText.textContent = '¡Copiado!';
+                copyBtn.classList.add('bg-emerald-500');
+                copyBtn.classList.remove('bg-violet-600', 'hover:bg-violet-700');
+
+                setTimeout(() => {
+                    copyText.textContent = 'Copiar';
+                    copyBtn.classList.remove('bg-emerald-500');
+                    copyBtn.classList.add('bg-violet-600', 'hover:bg-violet-700');
+                }, 2000);
+            } catch (err) {
+                console.error('Fallback: Oops, unable to copy', err);
+                copyText.textContent = 'Error';
+                 setTimeout(() => {
+                    copyText.textContent = 'Copiar';
+                }, 2000);
+            }
+            document.body.removeChild(textArea);
+        });
+    </script>
+
+</body>
+</html>
